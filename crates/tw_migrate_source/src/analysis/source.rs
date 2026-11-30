@@ -492,7 +492,7 @@ impl<'a> Visit<'a> for SourceCollector<'_, 'a> {
                                         matches!(
                                             property,
                                             oxc_ast::ast::ObjectPropertyKind::ObjectProperty(entry)
-                                                if !entry.computed
+                                                if !entry.key.is_computed()
                                         )
                                     })
                                 }

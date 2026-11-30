@@ -154,7 +154,9 @@ fn index_shadow_compound(compound: &CompoundSelector<'_>, module: bool, index: &
                 Some("local") if pseudo.arg.is_some() => base_free_but_bounded = true,
                 _ => {}
             },
-            SimpleSelector::Nesting(_) | SimpleSelector::SassPlaceholder(_) => {
+            SimpleSelector::Nesting(_)
+            | SimpleSelector::SassPlaceholder(_)
+            | SimpleSelector::LessPercentage(_) => {
                 index.unverifiable = true;
             }
         }
